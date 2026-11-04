@@ -2,3 +2,4 @@
 /.env.global
 /db
 /.encryption_key
+/immich/postgres
