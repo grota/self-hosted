@@ -1,0 +1,15 @@
+include:
+  - ../compose-snippets/network-for-nginx-proxy.yaml
+
+services:
+  homeassistant:
+    container_name: homeassistant
+    image: "ghcr.io/home-assistant/home-assistant:stable"
+    restart: unless-stopped
+    volumes:
+      - ./config:/config
+      - /etc/localtime:/etc/localtime:ro
+    stop_grace_period: 60s
+    network_mode: host
+    environment:
+      TZ: Europe/Madrid
